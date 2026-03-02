@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add to Cart</title>
+    <Style>
+        body{
+            font-family: 'poppins', sans-serif;
+            background: linear-gradient(135deg, #a66bff, #6dd5fa, #ffffff);
+            margin: 0;
+            padding: 0;
+        }
+        h1{
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin: 0;
+            font-size: 40px;
+            text-shadow: 0 3px 8px rgba(0,0,0,0.25);
+        }
+
+        /* PEODUCT GRID */
+        .products{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 40px;
+        }
+        .product{
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform .2s;
+        }
+        .product:hover{
+            transform: translateY(-5px);
+        }
+        .product img{
+            width: 100%;
+            border-radius: 15px;
+        }
+        .product h3{
+            margin: 10px 0;
+            font-size: 22px;
+        }
+        .product .price{
+            font-size: 18px;
+            color: #7a47ff;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+        .product button{
+            background: #7a47ff;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-size: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: .3s;
+        }
+        .product button:hover{
+            background: #5d32cc;
+        }   
+
+        /* CART PANEL */
+        .cart{
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin: 30px auto;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .cart h2{
+            text-align: center;
+            color: #7a47ff;
+        }
+        .cart-item{
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-item button{
+            background: #ff4f66;
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            font-size: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .cart-item button:hover{
+            background: #cc3a4d;
+        }
+        #total{
+            font-size: 22px;
+            text-align: center;
+            padding: 15px 0;
+            font-weight: bold;
+            color: #7a47ff;
+        }
+        #buyBtn{
+            width: 100%;
+            padding: 14px;
+            font-size: 18px;
+            background: #10ca50;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: .3s;
+        }
+        #buyBtn:hover{
+            background: #0ea542;
+        }
+    </Style>
+</head>
+<body>
+    <h1>Beautiful Online Store</h1>
+
+    <!-- PRODUCT LIST -->
+     <div class="products">
+        <div class="product">
+            <img src="image1.jpg" alt="Wireless headphone">
+            <h3>Wireless Headphones</h3>
+            <p class="price">$59</p>
+            <button onclick="addToCart('Wireless Headphones', 59)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="image4.jpg" alt="Smart Watch">
+            <h3>Smart Watch</h3>
+            <p class="price">$120</p>
+            <button onclick="addToCart('Smart Watch', 120)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="image7.jpg" alt="Sneakers">
+            <h3>Sneakers</h3>
+            <p class="price">$75</p>
+            <button onclick="addToCart('Sneakers', 75)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="image10.jpg" alt="Backpack">
+            <h3>Backpack</h3>
+            <p class="price">$40</p>
+            <button onclick="addToCart('Backpack', 40)">Add to Cart</button>
+        </div>
+     </div>
+
+     <!-- CART -->
+      <div class="cart">
+        <h2>Your Cart</h2>
+        <div id="cartItems"></div>
+        <div id="total">Total: $0</div>
+        <button id="buyBtn" onclick="buyNow()">Buy Now</button>
+      </div>
+
+      <script>
+        let cart = [];
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            updateCart();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+       function updatecart() {
+        try {
+            let cartHTML = "";
+            let total = 0;
+
+            cart.forEach(function(item, index) {
+            total += item.price;
+            cartHTML += `
+                <div class="cart-item">
+                    <span>${item.name} - $${item.price}</span>
+                    <button onclick="removeItem(${index})">Remove</button>
+                </div>
+            `;
+        });
+
+        document.getElementById("cartItems").innerHTML = cartHTML;
+        document.getElementById("total").innerText = "Total: $" + total;
+    } 
+        catch (error) {
+            // console.error("Error updating cart:", error);
+
+        // Optional: show a user-friendly message
+        document.getElementById("cartItems").innerHTML = `
+            <div style="color: red;">An error occurred while updating your cart.</div>
+        `;
+    }
+}
+
+
+         function buyNow() {
+            if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+            alert("🎉 Purchase Successful! Thank you for buying.");
+            cart = [];
+            updateCart();
+    }
+
+      </script>
+</body>
+</html>
